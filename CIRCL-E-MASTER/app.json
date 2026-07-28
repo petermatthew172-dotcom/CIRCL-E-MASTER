@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "CIRCL-E-MASTER",
+    "slug": "CIRCL-E-MASTER",
+    "version": "1.0.0",
+    "plugins": [
+      "@react-native-firebase/app"
+    ]
+  }
+}
