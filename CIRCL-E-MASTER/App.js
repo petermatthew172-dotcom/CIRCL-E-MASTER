@@ -16,6 +16,17 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {Ionicons} from '@expo/vector-icons';
 
 
+//----------------------------------------
+//Firebase
+//---------------------------------------
+import firebase from 'firebase/compat/app'
+import 'firebase/firestore';
+import 'firebase/compat/auth'
+import 'firebase/compat/database';
+
+
+
+
 //-------------------------------------------------------------------------------------------------------------------------------------------------------
 //SCREEN IMPORTS 
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -73,6 +84,19 @@ import VendorPostItem from './Screens/Vb-VendorPostItem';
 //CLOUDINARY INITIALIZATION
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------
 //FIREBASE INITIALIATION
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBPSTGgI6n9zPD5KHHqzpjCUnjMun7rfS8",
+  authDomain: "circl-e.firebaseapp.com",
+  databaseURL: "https://circl-e-default-rtdb.firebaseio.com",
+  projectId: "circl-e",
+  storageBucket: "circl-e.firebasestorage.app",
+  messagingSenderId: "307212404721",
+  appId: "1:307212404721:web:1e21052dd29f44d4e82650",
+  measurementId: "G-G9DZENC7FR"
+};
+
+export const d = firebase.initializeApp(firebaseConfig)
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------
 //ALGOLIA SEARCH INITIALIZATION
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -139,41 +163,7 @@ export default function App() {
     const [userType, setUserType] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const fetchUserType = async () => {
-            const currentUser = firebase.auth().currentUser;
-
-            if(currentUser){
-                try{
-                    const snapshot = await firebase
-                        .database()
-                        .ref('Users/${currentUser.uid}')
-                        .once('value');
-
-                    const userData = snapshot.val();
-                    if (userData?.isOrganization){
-                        setUserType('Organization')
-                    }
-
-                    else {
-                        setUserType('GeneralUser');
-                    }
-
-                } catch (error) {
-                    console.error('Error fetching user role:', error);
-                }
-            }
-            setLoading(false);
-        };
-
-        fetchUserType();
-
-
-
-
-
-
-    }, []);
+    
     
 
     
