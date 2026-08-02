@@ -3,9 +3,9 @@ import { View, ScrollView, imageUrl, TouchableOpacity, Text, Modal,TextInput,Ima
 
 import * as Permissions from 'expo-permissions';
 import * as FS from 'expo-file-system';  // Import Expo FileSystem for uploading
-import firebase from 'firebase/compat/app';
-import 'firebase/compat/auth';
-import 'firebase/compat/database';
+//import firebase from 'firebase/compat/app';
+//import 'firebase/compat/auth';
+//import 'firebase/compat/database';
 
 import { ref } from "firebase/storage";
 import {  storage } from "./FirebaseConfig.js";

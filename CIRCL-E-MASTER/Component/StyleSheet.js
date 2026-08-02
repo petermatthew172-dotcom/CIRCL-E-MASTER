@@ -5,6 +5,8 @@ import { StyleSheet } from "react-native";
 
 
 const styles = StyleSheet.create({
+
+
 title: {
     fontSize: 24,
     fontWeight: '900',
@@ -15,6 +17,8 @@ title: {
     textAlign: 'left', // Align text to the left
     alignSelf: 'flex-start'
   },
+
+
   categoryContainer: {
     flexDirection: 'row',
     marginBottom: 20,
@@ -26,7 +30,7 @@ title: {
     marginTop: 10,
     
   },
-  imageBox: {
+  imageBox2:{
     alignItems: 'center',
     marginHorizontal: 10,
   },
@@ -61,7 +65,17 @@ title: {
     backgroundColor: "peachpuff",
     marginBottom:10,
   },
-  card: {
+
+  card:{
+    maxWidth: 380,
+    borderRadius:4,
+    backgroundColor: "peachpuff",
+    margin:0,
+    width: 390,
+    height: 150
+  },
+
+  card1: {
     backgroundColor: 'coral',
     maxWidth: 400, // Prevent it from being too large
     minWidth: 500, // Ensure it’s not too small
@@ -71,13 +85,7 @@ title: {
     margin: 10, // Add some spacing around it
     
 },
-container: {
-  flex: 1,
-  alignItems: 'center',
-  borderRadius:30,
-  padding:5, // adds some space
-  
- },
+
  modalWrapper: {
   flex: 1,
   backgroundColor: 'rgba(0,0,0,0.5)', // background overlay
@@ -112,12 +120,24 @@ sectionContainer: {
   width:270,
 },
 
-headerText: {
+headerText1: {
   fontSize: 20,
   fontWeight: 'bold',
   marginBottom: 10,
   color: 'darkorange',
 },
+
+headerText2: {
+  fontWeight: "900",
+  fontsize: 30,
+  marginRight:10,
+  marginLeft:10,
+},
+
+
+  
+
+
 
 messageContainer: {
   backgroundColor: 'white', // White background for the message itself
@@ -137,16 +157,12 @@ messageText: {
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 5,
+
   },
 
-  profileContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-   borderColor: 'coral',
-   marginVertical: 2,
- 
-    padding: 10,
-  },
+
+
+
   input: {
     height: 40,
     borderColor: 'coral',
@@ -182,6 +198,8 @@ messageText: {
     borderRadius: 10,
     alignItems: 'center',
   },
+
+  //genHome
   background1: {
     width: '100%',
     height: '100%',
@@ -289,20 +307,15 @@ messageText: {
     },
 
     HeaderLogo: {
-        width:70,
+        width:50,
         height:50,
         borderRadius:700,
 
     },
 
-     logo: {
-    width: 70,
-    height: 50,
-    borderRadius:700,
-    
-  },
+ 
 
-  
+  //genHome
   // donation button
   icon: {
     width: 100,  // Set the width and height of your icon
@@ -312,7 +325,7 @@ messageText: {
   },
  
 
- 
+ //genHome
   image: {
     width: 150,
     height: 150,
@@ -331,11 +344,19 @@ messageText: {
 // UI TEXT STYLESHEET
 //-----------------------------------------------------------------------------------------------------------------------------------------------
 
+forgotPassword:{
+  marginTop: 10,
+  color: '#007BFF',
+},
+
+//genHome
 boldText2:{
     fontWeight: "900",
     fontSize: 25,
     marginRight: 10,
-    marginLeft: 10,
+    marginLeft: 0,
+    color: " #011001"
+    
 },
 
 headerText: {
@@ -350,35 +371,30 @@ Textfield: {
     marginVertical: 4,
 },
 
-  title: {
-      fontSize: 20,
+// gen user home
+  title1: {
+      fontSize: 15,
       fontWeight: 'bold',
-      marginBottom: 8,
+      color: " #011001"
+    
     },
 
 
-     loadingText: {
-      fontSize: 16,
-      color: 'gray',
-    },
-
-
+  
+//GenHome
   boldText: {
-    fontWeight: "900",
-    fontSize: 30,
-    marginRight: 10,
-    marginLeft: 10,
+    fontWeight: "600",
+    fontSize: 15,
+    marginRight: 0,
+    marginLeft: 5,
+   // color: 
   },// put the zipcode next to this 
  
-  boldText2: {
-    fontWeight: "900",
-    fontSize: 25,
-    marginRight: 10,
-    marginLeft: 10,
-    backgroundColor: "coral"
-  },// put the zipcode next to this 
-
-
+  
+  errorText:{
+    color: 'red',
+    marginBottom:10,
+  },
 
 //-----------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -400,18 +416,76 @@ ReusableContainer:
 
 },
 
+itemCard:{
+  padding: 15,
+  backgroundColor:"#f9f9f9",
+  marginVertical:5,
+  borderRadius:8,
+  shadowColor: '#000',
+  shadowOffset: {width:0, height: 2},
+  shadowOpacity: 0.2,
+  shadowRadius: 5,
+  elevation: 3,
+  width: 360
+},
+
+boxContainer:{
+  flexDirection: "row",
+  justifyContent: "space-between",
+  width:"80%",
+  marginBottom: 10,
+  marginTop: 30,
+},
+
+uploadBox:
+{
+  width:120,
+  height: 120,
+  backgroundColor: "#f0f0f0",
+  alignItems: "center",
+  justifyContent: "center",
+  borderRadius: 10,
+  borderWidth: 1,
+  borderColor: "#ccc"
+},
+
+uploadedImage:{
+  width: "100%",
+  height: "100%",
+  borderRadius: 10,
+},
+
+
+agreementBox:{
+  width:120,
+  height:120,
+  backgroundColor: "peachpuff",
+  alignItems: "center",
+  justifyContent: "center",
+  borderRadius: 10,
+  borderWidth: 1,
+  borderColor: "#0077b6"
+},
+
+background:{
+  width: "100%",
+  height: "100%",
+},
+
+//gen homepage
  infoBox: {
       flex: 1,
-      padding: 16,
-      backgroundColor: 'peachpuff',
+      padding: 0,
+      backgroundColor: '#98fb98',
       borderRadius: 10,
       shadowColor: '#000',
       shadowOpacity: 0.1,
       shadowRadius: 5,
       elevation: 3,
-      marginLeft: 4,
+      marginLeft: 0,
     },
    
+    //genHome
     loadingText: {
       fontSize: 16,
       color: 'gray',
@@ -419,31 +493,42 @@ ReusableContainer:
   
 
 
-  logo: {
-    width: 70,
-    height: 50,
-    borderRadius:700,
-    
-  },
-
   // container for logo and title
+
+  //genHome, 
 
   container: {
     flex: 1,
     
   
-    alignItems: 'center',
-   borderRadius:30,
+    //alignItems: 'center',
+   borderRadius:20,
+   padding:3, // adds some space
+   
+  },
+ 
+  container2: {
+    flex: 1,
+    
+  
+  alignItems: 'center',
+   borderRadius:20,
    padding:5, // adds some space
    
   },
  
- 
-
+//genHome
   headerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 10, // Add margin to separate from other content
+  },
+
+  headerContainer1:{
+    flex:1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 0,
   },
 
  
@@ -462,7 +547,7 @@ ReusableContainer:
 
     // for profile aand analytics boards
 
-    card: {
+    ProfileCard: {
       backgroundColor: 'coral',
       maxWidth: 400, // Prevent it from being too large
       minWidth: 500, // Ensure it’s not too small
@@ -477,24 +562,41 @@ ReusableContainer:
     profileContainer: {
       flexDirection: "row",
       justifyContent: "space-between",
+
+      marginRight:2,
+      marginLeft: 2,
      
    
       padding: 10,
     },
 
+    //gen home container 2
 
     imageBox: {
-      marginRight:12,
+
+      //marginRight:2,
+      //alignItems: "center",
+      //justifyContent: "center", // to put in the center of the box
+      //padding: 16,
+      backgroundColor: "#98fb98",
+      borderRadius: 0,
+      height: 17, // Increased height for better visibility
+      width: 375 // Increased width
+    },
+
+    imageBox1: {
+
+      marginRight:2,
       alignItems: "center",
       justifyContent: "center",
       padding: 16,
-      backgroundColor: "peachpuff",
-      borderRadius: 10,
-      height: 200, // Increased height for better visibility
-      width: 160, // Increased width
+      backgroundColor: "#98fb98",
+      borderRadius: 0,
+      height:" 100%", // Increased height for better visibility
+      width:"100%"// Increased width
     },
 
-    infoBox: {
+    infoBox1 : {
       flex: 1,
       padding: 2,
       backgroundColor: 'peachpuff',
@@ -511,6 +613,8 @@ ReusableContainer:
       borderRadius: 10,
    
     },
+
+
     row: {
       flexDirection: 'row',
     },
@@ -534,15 +638,7 @@ ReusableContainer:
     itemDesc: {
       fontSize: 14,
       color: '#555'
-    },
-  
-headerContainer:{
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 0,
-},
-
+    }
 //-----------------------------------------------------------------------------------------------------------------------------------------------
 
 })

@@ -12,6 +12,7 @@ import pickImage from "../Component/pickImage";
 import uploadImage from "../Component/uploadImage";
 import sendVerificationEmail from "../Component/UserVerification";
 import CustomInput from "../Component/TextInput";
+import User from "../classes/userClass";
 //
 //
 

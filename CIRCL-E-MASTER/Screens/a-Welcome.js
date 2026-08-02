@@ -38,6 +38,27 @@ const LoginOptions = ({navigation}) => {
 
                     </TouchableOpacity>
 
+                    <TouchableOpacity
+                        style = {styles.button}
+                        onPress={() => navigation.navigate('CIRCL-E Homepage')}
+                        >
+                            <Text style = {styles.buttonText}>
+                                Homepage
+                            </Text>
+
+                           
+
+                    </TouchableOpacity>
+            <TouchableOpacity
+                style= {styles.button}
+                onPress={() => navigation.navigate("Organization Home")}
+                >
+                    <Text style = {styles.buttonText}>
+                                orghome
+                    </Text>
+                    </TouchableOpacity>
+
+
                     </View>
                     </View>
 

@@ -60,6 +60,7 @@ import VendorMoreInfo from './Screens/Vb-ItemMoreinfor';
 import VendorViewAccount from './Screens/Vd-VendorViewAccount';
 import ItemApproved from './Screens/Vb-ItemApproved';
 import VendorPostItem from './Screens/Vb-VendorPostItem';
+import CircleItemInfo from './Screens/e-CircleItemInfo';
 
 
 
@@ -92,11 +93,14 @@ const firebaseConfig = {
   projectId: "circl-e",
   storageBucket: "circl-e.firebasestorage.app",
   messagingSenderId: "307212404721",
-  appId: "1:307212404721:web:1e21052dd29f44d4e82650",
-  measurementId: "G-G9DZENC7FR"
-};
+  appId: "1:307212404721:web:47a52b62ac4d847ae82650",
+  measurementId: "G-YXM3KRSPSK"
+}
 
-export const d = firebase.initializeApp(firebaseConfig)
+// Initializing Firebase///////////////////////////
+
+
+export const d = firebase.initializeApp(firebaseConfig);
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------
 //ALGOLIA SEARCH INITIALIZATION
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -218,6 +222,7 @@ return(
             <Stack.Screen name = "Edit Your Items"  component = {VendorEditItem} />
             <Stack.Screen name = "Peek at your Account"  component = {VendorViewAccount} />
             <Stack.Screen name = "Post An Item"  component = {VendorPostItem} />
+            <Stack.Screen name = " Item Details"  component = { CircleItemInfo}/>
             
         </Stack.Navigator>
         </NavigationContainer>

@@ -1,17 +1,23 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+/**************
+   this is a page that uses code design: this page allows firebase to be configured once and prevents 
+   more configuration and error
+
+********************/
 import firebase from 'firebase/compat/app'
 import 'firebase/firestore';
 import 'firebase/compat/auth'
 import 'firebase/compat/database';
 import { getFirestore } from "firebase/firestore";
+import { initializeApp } from "firebase/app";
 import { getStorage } from "firebase/storage";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+
+//import firebase from 'firebase/app';
+//const searchClient = algoliasearch('ZGVYKOZVLW', '15dea6a36dbc2457f06dcc473813946c');
+
+// Initialize Firebase
+// Make sure to replace the configuration with your Firebase project's details
+
 const firebaseConfig = {
   apiKey: "AIzaSyBPSTGgI6n9zPD5KHHqzpjCUnjMun7rfS8",
   authDomain: "circl-e.firebaseapp.com",
@@ -19,13 +25,14 @@ const firebaseConfig = {
   projectId: "circl-e",
   storageBucket: "circl-e.firebasestorage.app",
   messagingSenderId: "307212404721",
-  appId: "1:307212404721:web:1e21052dd29f44d4e82650",
-  measurementId: "G-G9DZENC7FR"
+  appId: "1:307212404721:web:47a52b62ac4d847ae82650",
+  measurementId: "G-YXM3KRSPSK"
 };
 
-// Initialize Firebase
+
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+//const auth = getAuth();
+
 const storage = getStorage(app);
 
-export {storage};
+export  {   storage};

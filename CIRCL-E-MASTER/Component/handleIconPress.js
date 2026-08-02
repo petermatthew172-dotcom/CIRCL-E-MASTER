@@ -1,9 +1,8 @@
 
-const handleIconPress = (screen, donationId = null, category = null) => {
-  navigation.navigate(screen, {
-    donationId: donationId,
-    category: category
-  });
+
+
+const handleIconPress = ({navigation},pageName) => {
+  navigation.navigate(pageName);
 };
 
 

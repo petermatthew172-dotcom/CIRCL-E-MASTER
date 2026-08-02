@@ -1,6 +1,6 @@
 
 import { Image, Text, StyleSheet, View, TouchableOpacity } from "react-native";
-//import {  VibrancyView } from "@react-native-community/blur";
+//import {  VibrancyView , BlurView} from "@react-native-community/blur";
 
 import { Video } from "expo-av";
 

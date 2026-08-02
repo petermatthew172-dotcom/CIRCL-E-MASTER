@@ -1,8 +1,8 @@
-import { Image, Text, StyleSheet, View, TouchableOpacity } from "react-native";
-import {  VibrancyView } from "@react-native-community/blur";
+import { Image, Text, StyleSheet, View, TouchableOpacity, Platform } from "react-native";
+
 import { Video } from "expo-av";
 
-export function UploadingAndroid({ image, video, progress }) {
+export function UploadingAndroid({ image, video }) {
   // The component has the same logic. However, the blur effect works differently on Android.
   return (
     <View
@@ -15,22 +15,9 @@ export function UploadingAndroid({ image, video, progress }) {
         },
       ]}
     >
-      {Platform.OS === "ios" && (
-        // VibrancyView is only supported on iOS
-        //https://github.com/Kureev/react-native-blur#vibrancyview
-        <VibrancyView
-          blurType="ultraThinMaterialDark"
-          style={StyleSheet.absoluteFill}
-        ></VibrancyView>
-      )}
+  
 
-      <BlurView
-        style={{
-          width: "70%",
-          // Some styles could  work oncorrectly on Android.
-        }}
-        blurType="dark"
-      >
+    
         <View
           style={{
             alignItems: "center",
@@ -67,8 +54,8 @@ export function UploadingAndroid({ image, video, progress }) {
               // useNativeControls
             />
           )}
-          <Text style={{ fontSize: 12 }}>Uploading...</Text>
-          <ProgressBar progress={progress} />
+        //  {//<Text style={{ fontSize: 12 }}>Uploading...</Text>
+        }
           <View
             style={{
               height: 1,
@@ -83,7 +70,7 @@ export function UploadingAndroid({ image, video, progress }) {
             </Text>
           </TouchableOpacity>
         </View>
-      </BlurView>
+      
     </View>
   );
 }
