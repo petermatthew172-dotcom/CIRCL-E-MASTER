@@ -209,8 +209,8 @@ return(
             <Stack.Screen name = "Checkout"  component = {MarketCheckout} />
             <Stack.Screen name = "Your Favorite "  component = {MarketFavorite} />
             <Stack.Screen name = "Circle 3rs" component={Circle3r} />
-            <Stack.Screen name = "Recycle on CIRCL-E"  component = {CircleRecycle} />
-            <Stack.Screen name = "Reduse with CIRCL-E"  component = {CircleReduse} />
+            <Stack.Screen name = "Re-use on CIRCL-E"  component = {CircleReuse} />
+            <Stack.Screen name = "Reduce with CIRCL-E"  component = {CircleReduse} />
             <Stack.Screen name = "Recycle and Earn on CIRCL-E"  component = {CircleRecycle} />
             <Stack.Screen name = "Explore CIRCL-E Partners"  component = {CirclePartner} />
             <Stack.Screen name = " Create a Vendor Account"  component = {VendorCreateAccount} />

@@ -20,6 +20,7 @@ import {storage} from "./FirebaseConfig"
 
 import GeneralUserProfile from "./d-GenUserProfile";
 import handleIconPress from "../Component/handleIconPress";
+import CircleItemInfo from "./e-CircleItemInfo";
 import { Modal } from "react-native-web";
 
 
@@ -29,7 +30,7 @@ const GeneralUserHome = ({navigation}) => {
 const [currentUser, setCurrentUser] = useState(null);
 const[error, setError] = useState(null);
 const [imageUrl, setImageUrl] = useState(null);
-const [modalVisible, setModalVisible] = useState(true);
+const [modalVisible, setModalVisible] = useState(false);
 const [selectedMarketPlace, setSelectedMarketPlace] = useState(null);
 const [selectedRecyclingItems, setSelectedRecyclingZItems] = useState(null);
 
@@ -113,6 +114,7 @@ useEffect(() => {
       console.log(selectedMarketPlace);
  console.log("this is marketplace details 333333333333");
       console.log(selectedRecyclingItems);
+      console.log(selectedRecyclingItems.length);
 
 
 
@@ -127,6 +129,9 @@ useEffect(() => {
 fetchDonations();
 }, []);
 
+//const numColums = Math.ceil(selectedRecyclingItems.length/5)
+console.log("---------------------------------------------------")
+//console.log(numColums)
 
 
 return(
@@ -143,10 +148,6 @@ onPress = {() => navigation.navigate("Personalization Checklist")}>
         source = {require ('../assets/images/Logo1.png')}
         style = {[styles.HeaderLogo]}
         />
-      
-
-       
-
         </TouchableOpacity>
 
          <Text style = {styles.boldText}>
@@ -194,16 +195,76 @@ onPress = {() => navigation.navigate("Personalization Checklist")}>
            
              <View style = {styles.container2}>
 
-      <Text style = {styles.boldtext2} >
-        Market Place Items
-      </Text> 
+     
 
       {selectedRecyclingItems &&(
         <Modal
         visible = {modalVisible}
         transparent = {true}
         animationType = "slide"
-        onRequestClose={()  => setModalVisible(false)}
+       onRequestClose={()  => setModalVisible(false)} 
+        >
+
+          <View style = {styles.modalContainer}>
+          <View style = {styles.modelContent}>
+            <Text style = {styles.modelTitle}> Item Details </Text>
+
+              <Text> Name: {selectedRecyclingItems.ItemsID} </Text>
+        {/*      <Text>  Description: {selectedMarketPlace.description} </Text> */}
+        {/*   <Text> Category: {selectedMarketPlace.category} </Text> */}
+
+
+          
+          </View>
+          </View>
+        </Modal>
+
+      )}
+
+
+
+<FlatList
+       horizontal = {true}
+       
+
+     
+        data = {selectedRecyclingItems}
+        keyExtractor = {(item) => item.ItemsID}
+        renderItem = {({item}) => (
+          <TouchableOpacity
+          style = {styles.itemCard}
+          
+          onPress={()  => {
+            navigation.navigate("Item Details")
+          }} >
+
+          <Text style = {styles.itemName}> { item.ItemsID} </Text>
+          </TouchableOpacity>
+        )}
+/>  
+
+        </View>
+
+
+
+
+
+        <View style = {styles.imageBox}>
+
+            <Text style = {styles.title1}> Newly Added On CIRCL-E </Text>
+          
+        </View>
+
+                    <View style = {styles.container2}>
+
+     
+
+      {selectedRecyclingItems &&(
+        <Modal
+        visible = {modalVisible}
+        transparent = {true}
+        animationType = "slide"
+       onRequestClose={()  => setModalVisible(false)} 
         >
 
           <View style = {styles.modalContainer}>
@@ -222,39 +283,22 @@ onPress = {() => navigation.navigate("Personalization Checklist")}>
 
       )}
 <FlatList
+        horizontal = {true}
         data = {selectedRecyclingItems}
         keyExtractor = {(item) => item.ItemsID}
         renderItem = {({item}) => (
           <TouchableOpacity
           style = {styles.itemCard}
+          
           onPress={()  => {
-            setSelectedRecyclingZItems(item);
-            setModalVisible(true);
+            navigation.navigate("Item Details")
           }} >
 
-          <Text style = {styles.ItemsID}>  item.ItemsID </Text>
+          <Text style = {styles.itemName}> { item.ItemsID} </Text>
           </TouchableOpacity>
         )}
-/>
-      
+/>  
 
-
-    
-            
-
-        </View>
-
-
-
-
-
-        <View style = {styles.imageBox}>
-
-            <Text style = {styles.title1}> Newly Added On CIRCL-E </Text>
-          
-        </View>
-
-         <View style = {styles.profileContainer}> 
         </View>
 
 
@@ -264,7 +308,50 @@ onPress = {() => navigation.navigate("Personalization Checklist")}>
           
         </View>
 
-         <View style = {styles.profileContainer}> 
+                   <View style = {styles.container2}>
+
+     
+
+      {selectedRecyclingItems &&(
+        <Modal
+        visible = {modalVisible}
+        transparent = {true}
+        animationType = "slide"
+       onRequestClose={()  => setModalVisible(false)} 
+        >
+
+          <View style = {styles.modalContainer}>
+          <View style = {styles.modelContent}>
+            <Text style = {styles.modelTitle}> Item Details </Text>
+
+              <Text> Name: {selectedRecyclingItems.ItemsID} </Text>
+        {/*      <Text>  Description: {selectedMarketPlace.description} </Text> */}
+        {/*   <Text> Category: {selectedMarketPlace.category} </Text> */}
+
+
+          
+          </View>
+          </View>
+        </Modal>
+
+      )}
+<FlatList
+        horizontal = {true}
+        data = {selectedRecyclingItems}
+        keyExtractor = {(item) => item.ItemsID}
+        renderItem = {({item}) => (
+          <TouchableOpacity
+          style = {styles.itemCard}
+          
+          onPress={()  => {
+            navigation.navigate("Item Details")
+          }} >
+
+          <Text style = {styles.itemName}> { item.ItemsID} </Text>
+          </TouchableOpacity>
+        )}
+/>  
+
         </View>
 
    <View style = {styles.imageBox}>
@@ -273,7 +360,50 @@ onPress = {() => navigation.navigate("Personalization Checklist")}>
           
         </View>
 
-         <View style = {styles.profileContainer}> 
+                     <View style = {styles.container2}>
+
+     
+
+      {selectedRecyclingItems &&(
+        <Modal
+        visible = {modalVisible}
+        transparent = {true}
+        animationType = "slide"
+       onRequestClose={()  => setModalVisible(false)} 
+        >
+
+          <View style = {styles.modalContainer}>
+          <View style = {styles.modelContent}>
+            <Text style = {styles.modelTitle}> Item Details </Text>
+
+              <Text> Name: {selectedRecyclingItems.ItemsID} </Text>
+        {/*      <Text>  Description: {selectedMarketPlace.description} </Text> */}
+        {/*   <Text> Category: {selectedMarketPlace.category} </Text> */}
+
+
+          
+          </View>
+          </View>
+        </Modal>
+
+      )}
+<FlatList
+        horizontal = {true}
+        data = {selectedRecyclingItems}
+        keyExtractor = {(item) => item.ItemsID}
+        renderItem = {({item}) => (
+          <TouchableOpacity
+          style = {styles.itemCard}
+          
+          onPress={()  => {
+            navigation.navigate("Item Details")
+          }} >
+
+          <Text style = {styles.itemName}> { item.ItemsID} </Text>
+          </TouchableOpacity>
+        )}
+/>  
+
         </View>
 
 
@@ -290,116 +420,98 @@ onPress = {() => navigation.navigate("Personalization Checklist")}>
 
 
 
-    <View style = {styles.container, {marginTop:0}}>
-
-      <Text style = {styles.boldtext2} >
-        Market Place Items
-      </Text> 
-      
-
-      {selectedMarketPlace &&(
-        <Modal
-        visible = {modalVisible}
-        transparent = {true}
-        animationType = "slide"
-        onRequestClose={() => setModalVisiblele(false)}
-        >
-
-          <View style = {styles.modalContainer}>
-          <View style = {styles.modelContent}>
-            <Text style = {styles.modelTitle}> Item Details </Text>
-
-              <Text> Name: {selectedMarketPlace.name} </Text>
-              <Text>  Description: {selectedMarketPlace.description} </Text>
-           <Text> Category: {selectedMarketPlace.category} </Text>
-
-
-           <TouchableOpacity
-            styles = {styles.closeButton}
-            onPress = {() => setModalVisible(false)}
-            >
-              <Text style = {styles.closeButtonText} >Close </Text>
-            </TouchableOpacity>
-          </View>
-          </View>
-        </Modal>
-      )}
-
-
-    </View>
 
 <View>
- <Text style = {styles.boldText2,  {marginTop:240}}>
-       
-
-           Suistainable Living
+  <TouchableOpacity
+  onPress = {() => navigation.navigate(" Circle 3rs")}>
+ <Text style = {styles.boldText2}>
+      Explore Suistainable Living
         </Text>
+        </TouchableOpacity>
+
 </View>
 
  <View style = {styles.container}>
       <View style = {styles.card}>
 
+
         <View style = {styles.profileContainer}>
 
-
-         
-
-          <View style = {styles.imageBox}>
-
-            <Text style = {styles.title1}> hello </Text>
-          
-
-
+          <TouchableOpacity
+          onPress={() => navigation.navigate(" Reduce with CIRCL-E")} >
+          <View style = {styles.imageBox1}>
+            <Text style = {styles.title1}> Reduce </Text>
           </View>
+          </TouchableOpacity>
+
+
+          <TouchableOpacity
+          onPress={() => navigation.navigate("Re-use with CIRCL-E")} >
+            <View style = {styles.imageBox1}>
+            <Text style = {styles.title1}> reuse </Text>
+          </View>
+
+          </TouchableOpacity>
+
+
+          <TouchableOpacity
+          onPress={()  => navigation.navigate("Recycle and Earn on CIRCL-E")}>
+            <View style = {styles.imageBox1}>
+            <Text style = {styles.title1}> Recycle </Text>
+          </View>
+          </TouchableOpacity>
         </View>
+         
+      </View>
 
-
-
-
-
-
+        <TouchableOpacity
+        onPress = {() => navigation.navigate(" CIRCLE 3rs Benefits")}>
+        <View style = {styles.buttonText}>
+        <Text style = {styles.buttonText}>  View Suistainability Benefits   </Text>
 
       </View>
+      </TouchableOpacity>
+
     </View>
+
+
+
+
+    <View>
+  <TouchableOpacity
+  onPress = {() => navigation.navigate(" Circle 3rs")}>
+ <Text style = {styles.boldText2}>
+      CIRCL-E PARTNERS
+        </Text>
+        </TouchableOpacity>
+</View>
+
+
+ <View style = {styles.container}>
+      
+        
+        
+          <View style = {styles.imageBox}>
+            <Text style = {styles.title1}> Trending Partners </Text>
+          </View>
+
+            <View style = {styles.imageBox, {marginTop: 10} }>
+            <Text style = {styles.title1}> Trending Organization Events </Text>
+          </View>
+         
+        
+      
+    </View>
+
+
+
     
 
 
-      <View style = {styles.container}>
-
-      <Text style = {styles.boldtext2, {marginTop:240}} >
-        Market Place Items
-      </Text> 
-
-      {selectedMarketPlace &&(
-        <Modal
-        visible = {modalVisible}
-        transparent = {true}
-        animationType = "slide"
-        onRequestClose={() => setModalVisiblele(false)}
-        >
-
-          <View style = {styles.modalContainer}>
-          <View style = {styles.modelContent}>
-            <Text style = {styles.modelTitle}> Item Details </Text>
-
-              <Text> Name: {selectedMarketPlace.name} </Text>
-              <Text>  Description: {selectedMarketPlace.description} </Text>
-           <Text> Category: {selectedMarketPlace.category} </Text>
 
 
-           <TouchableOpacity
-            styles = {styles.closeButton}
-            onPress = {() => setModalVisible(false)}
-            >
-              <Text style = {styles.closeButtonsonTExt} >Close </Text>
-            </TouchableOpacity>
-          </View>
-          </View>
-        </Modal>
-      )}
 
 
-    </View>
     </View>
 
 

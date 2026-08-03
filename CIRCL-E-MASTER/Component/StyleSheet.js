@@ -69,10 +69,10 @@ title: {
   card:{
     maxWidth: 380,
     borderRadius:4,
-    backgroundColor: "peachpuff",
+   //backgroundColor: "peachpuff",
     margin:0,
-    width: 390,
-    height: 150
+    width: 380,
+    height: 50
   },
 
   card1: {
@@ -282,10 +282,12 @@ messageText: {
     marginLeft: 5,
     borderRadius: 5,
   },
+
   buttonText: {
-    color: 'white',
+    color: "white",
     fontSize: 16,
     fontWeight: 'bold',
+    backgroundColor: ' #011001'
   },
 
 //-----------------------------------------------------------------------------------------------------------------------------------------------
@@ -352,7 +354,7 @@ forgotPassword:{
 //genHome
 boldText2:{
     fontWeight: "900",
-    fontSize: 25,
+    fontSize: 30,
     marginRight: 10,
     marginLeft: 0,
     color: " #011001"
@@ -421,12 +423,15 @@ itemCard:{
   backgroundColor:"#f9f9f9",
   marginVertical:5,
   borderRadius:8,
-  shadowColor: '#000',
+  shadowColor: '#98fb98',
   shadowOffset: {width:0, height: 2},
   shadowOpacity: 0.2,
   shadowRadius: 5,
   elevation: 3,
-  width: 360
+  marginRight: 10,
+  marginBottom: 5,
+  width: 140,
+  height: 140
 },
 
 boxContainer:{
@@ -563,11 +568,18 @@ background:{
       flexDirection: "row",
       justifyContent: "space-between",
 
-      marginRight:2,
+     
+
+      marginRight:10,
       marginLeft: 2,
      
    
-      padding: 10,
+     // padding: 0,
+
+     height: 150
+
+
+
     },
 
     //gen home container 2
@@ -575,7 +587,7 @@ background:{
     imageBox: {
 
       //marginRight:2,
-      //alignItems: "center",
+      alignItems: "center",
       //justifyContent: "center", // to put in the center of the box
       //padding: 16,
       backgroundColor: "#98fb98",
@@ -589,11 +601,11 @@ background:{
       marginRight:2,
       alignItems: "center",
       justifyContent: "center",
-      padding: 16,
+      padding: 0,
       backgroundColor: "#98fb98",
       borderRadius: 0,
-      height:" 100%", // Increased height for better visibility
-      width:"100%"// Increased width
+      height:30, // Increased height for better visibility
+      width:65// Increased width
     },
 
     infoBox1 : {
