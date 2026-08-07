@@ -51,7 +51,7 @@ import CircleReduse from './Screens/f-CircleReduse';
 import CircleReuse from './Screens/f-CircleReuse';
 import CirclePartner from './Screens/g-CirclePartners';
 import Circle3r from './Screens/f-Circle3rPage';
-import VendorCreateAccount from './Screens/Va-vendorCreateAccout';
+import VendorCreateAccount from './Screens/Va-VendorCreateAccount';
 import VendorApproval from './Screens/Va-VendorApproval';
 import VendorAnalytics from './Screens/Vc-VendorAnalytics';
 import VendorEditItem from './Screens/Vd-VendorEditItem';
@@ -61,6 +61,7 @@ import VendorViewAccount from './Screens/Vd-VendorViewAccount';
 import ItemApproved from './Screens/Vb-ItemApproved';
 import VendorPostItem from './Screens/Vb-VendorPostItem';
 import CircleItemInfo from './Screens/e-CircleItemInfo';
+import { Button } from 'react-native-web';
 
 
 
@@ -160,6 +161,7 @@ const Tab = createBottomTabNavigator();
 
 );
 
+
 export default function App() {
 
 //Firebase User Authentication
@@ -205,7 +207,7 @@ return(
             <Stack.Screen name = "Organization Profile"  component = {OrganizationProfile} />
             <Stack.Screen name = "Order Confirmation "  component = {CheckoutConfirmation} />
             <Stack.Screen name = "Your Cart"  component = {CircleCart} />
-            <Stack.Screen name = "CIRCL-E Market Place "  component = {CircleMarket} />
+            <Stack.Screen name = "CIRCL-E Market Place"   component = {CircleMarket} />
             <Stack.Screen name = "Checkout"  component = {MarketCheckout} />
             <Stack.Screen name = "Your Favorite "  component = {MarketFavorite} />
             <Stack.Screen name = "Circle 3rs" component={Circle3r} />

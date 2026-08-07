@@ -1,12 +1,12 @@
 import firebase from "firebase/compat/app";
 import "firebase/compat/auth";
-import "firebase/compat/databse";
+import "firebase/compat/database";
 
 import {Uploading} from "../Component/Uploading"
-import {UploadingAndroid} from " ../Component/UploadingAndroid"
+import {UploadingAndroid} from "../Component/UploadingAndroid"
 import { Ionicons } from "@expo/vector-icons";
 import { ref } from "firebase/storage";
-import {storage} from "./firebaseConfig";
+import {storage} from "./FirebaseConfig";
 import PageHeader from "../Component/PageHeader";
 import pickImage from "../Component/pickImage";
 import uploadImage from "../Component/uploadImage";
@@ -16,21 +16,20 @@ import sendVerificationEmail from "../Component/UserVerification";
 
 import styles from "../Component/StyleSheet";
 import { View, StatusBar, Text, TextInput, Button, StyleSheet,FlatList, ScrollView, Image, TouchableOpacity, ImageBackground, SafeAreaView, Alert, Platform} from 'react-native';
-import firebase from 'firebase/app';
-import 'firebase/firestore';
+
 
 
 
 
 import React, {useState, useEffect} from 'react';
-import styles from '../Component/StyleSheet';
+
 import GeneralUserHome from "./c-GenUserHome";
 import OrganizationHome from "./c- OrgHome";
 
 
 
 
-const CreateAccount = ({navigation}) => {
+const VendorCreateAccount = ({navigation}) => {
     const [username, setUsername] = useState("");
     const [Address, setAddress] = useState("");
     const [PhoneNumber, setPhoneNumber] = useState("");
@@ -209,4 +208,4 @@ const CreateAccount = ({navigation}) => {
     );
 };
 
-export default CreateAccount;
+export default VendorCreateAccount;

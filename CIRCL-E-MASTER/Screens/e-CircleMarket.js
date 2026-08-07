@@ -11,16 +11,26 @@ import styles from '../Component/StyleSheet';
 import firebase from 'firebase/compat/app';
 import "firebase/compat/auth"
 import "firebase/compat/database"
+import symbolicateStackTrace from 'react-native/Libraries/Core/Devtools/symbolicateStackTrace';
 
 
 
 const CircleMarket = ({navigation}) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedRecyclingItems, setSelectedRecyclingZItems] = useState(null);
+  const [UserCartItems, setUserCartItems] = useState(null);
+ // const UserCartItems =[];
+
+
+  const cconlof = () => {
+    console.log(UserCartItems)
+  }
 
 
 
 
+
+            
 
   useEffect(() =>  {
         const fetchDonations = async () => {
@@ -64,10 +74,25 @@ const CircleMarket = ({navigation}) => {
     return (
       <ScrollView>
          <View style = {styles.container}>
+
+
+  <View style = {styles.headerContainer}  >
+    <View style =  {{ flex: 1, flexDirection: 'row', alignItems: 'center'}}>
+  
   <Text style = {styles.boldText2}>
-          CIRCL-E Market-Place
+         CIRCL-E MARKET 
         </Text>
-     
+
+        <TouchableOpacity onPress= {() => navigation.navigate("Your Cart", {UserCart: UserCartItems})} >
+        <Image  
+            source ={ require ("../assets/images/cart.png")}
+            style ={[styles.HeaderLogo, {marginLeft:65}]}
+          
+            />
+            </TouchableOpacity>
+
+            </View>
+     </View>
 
           <View style = {styles.imageBox}>
 
@@ -100,13 +125,45 @@ const CircleMarket = ({navigation}) => {
             navigation.navigate("Item Details")
           }} >
 
+             <View style = {styles.imageBox}>
+              {
+
+            <Image source ={{uri:item["ITEM PHOTO IDS "]}} style = {styles.profileImage}/>
+             } 
+             </View>
+
           <Text style = {styles.itemName}> { item.ItemsID} </Text>
+
+          
+          <TouchableOpacity
+          style = {styles.imageBox}
+          
+          
+        onPress={()  => {
+            setUserCartItems([...UserCartItems, {ItemsID: item.ItemsID} ]);
+
+            cconlof()
+          }} >
+
+
+          
+        
+          <Text style = {styles.itemName}> add to cart </Text>
           </TouchableOpacity>
+
+          
+          </TouchableOpacity>
+
+          
+
+
+
+
         )}
+        
 />  
 
         </View>
-
 
 
 
@@ -276,6 +333,9 @@ const CircleMarket = ({navigation}) => {
     </View>
     </ScrollView>
     );
+
+    console.log("this is inside user cart")
+    console.log(UserCart);
 };
 
 export default CircleMarket;

@@ -151,14 +151,25 @@ onPress = {() => navigation.navigate("Personalization Checklist")}>
         </TouchableOpacity>
 
          <Text style = {styles.boldText}>
-                 Find your ECO-Rating Score
+                 ECO-Rating 
         </Text>
+
+
+<TouchableOpacity       
+onPress = {() => navigation.navigate("Personalization Checklist")}>
+
+        <Image 
+        source = {require ('../assets/images/Sb.png')}
+        style = {[styles.HeaderLogo, {marginLeft:70 } ]}
+        />
+        </TouchableOpacity>
+
 
 <TouchableOpacity
     onPress={() => navigation.navigate("Profile")}>
           <Image 
         source = {require ('../assets/images/pfpic.jpg')}
-        style = {[styles.HeaderLogo, {marginLeft:50 } ]}
+        style = {[styles.HeaderLogo, {marginLeft:70 } ]}
        //esizeMode = "contain"
         />
 </TouchableOpacity>
